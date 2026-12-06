@@ -1,0 +1,37 @@
+# Describes the certificates our tool can create.
+# "tls create ca"   uses caCert
+# "tls create cert" uses one entry from certs (picked with --name)
+
+caCert:
+  serial: 1
+  validForYears: 10
+  subject:
+    country: US
+    organization: Golang Demo Org
+    organizationalUnit: Certificate Management
+    locality: NY
+    commonName: CA Certificate
+
+certs:
+  # a server certificate: browsers/clients check the hostname against dnsNames
+  go-demo.localtest.me:
+    serial: 1
+    validForYears: 1
+    dnsNames: ["go-demo.localtest.me", "go-demo-2.localtest.me", "localhost"]
+    subject:
+      country: US
+      organization: Golang Demo Org
+      organizationalUnit: go-demo department
+      locality: NY
+      commonName: go-demo.localtest.me
+
+  # a client certificate (used for the mTLS demo): identifies WHO is connecting
+  go-demo-client.localtest.me:
+    serial: 2
+    validForYears: 1
+    subject:
+      country: US
+      organization: Golang Demo Org
+      organizationalUnit: go-demo department
+      locality: NY
+      commonName: go-demo-client.localtest.me
